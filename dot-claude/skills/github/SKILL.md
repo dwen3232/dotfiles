@@ -9,6 +9,7 @@ description: >
   - "read this file from the repo without cloning it"
   - "check out this PR into a worktree"
   - "search issues semantically"
+  - "reply to that review comment" / "leave a comment on the PR"
 ---
 
 # GitHub CLI (`gh`)
@@ -39,6 +40,19 @@ Exceptions (no `gh` subcommand covers these):
   for an issue/PR-level comment, or `gh api
   repos/{owner}/{repo}/pulls/comments/{comment_id} -X PATCH -f body='...'`
   for a review (inline) comment.
+
+## PR comment footer
+
+Every PR comment, review body, and review-thread reply posted or edited
+(`gh pr comment`, `gh pr review --body`, `gh api .../replies`, `gh api ...
+-X PATCH`) must end with this footer, separated from the body by a blank line:
+
+```markdown
+---
+<sub>🤖 Written by DW's clanker</sub>
+```
+
+When editing a comment that already has the footer, don't add a second one.
 
 ## Stacked PRs (gh-stack)
 
