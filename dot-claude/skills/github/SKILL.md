@@ -43,16 +43,9 @@ Exceptions (no `gh` subcommand covers these):
 
 ## PR comment footer
 
-Every PR comment, review body, and review-thread reply posted or edited
-(`gh pr comment`, `gh pr review --body`, `gh api .../replies`, `gh api ...
--X PATCH`) must end with this footer, separated from the body by a blank line:
-
-```markdown
----
-<sub>🤖 Written by DW's clanker</sub>
-```
-
-When editing a comment that already has the footer, don't add a second one.
+The authorship footer from the global CLAUDE.md applies to every PR comment,
+review body, and review-thread reply posted or edited (`gh pr comment`,
+`gh pr review --body`, `gh api .../replies`, `gh api ... -X PATCH`).
 
 ## Stacked PRs (gh-stack)
 

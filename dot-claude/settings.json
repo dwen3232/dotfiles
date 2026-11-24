@@ -75,6 +75,7 @@
   "feedbackDrafts": "off",
   "alwaysThinkingEnabled": true,
   "effortLevel": "high",
+  "advisorModel": "fable",
   "voice": {
     "enabled": true,
     "mode": "tap"

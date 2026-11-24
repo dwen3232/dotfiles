@@ -33,6 +33,19 @@ Applies to: staging, committing, unstaging, pushing, creating worktrees, making 
 
 If unsure whether you have permission, ask.
 
+## Authorship Footer
+
+Anything you post under my identity must be distinguishable from what I write myself. Every comment, reply, review, message, or description you create or edit on an external service (GitHub, Linear, Slack, Notion, email, etc.) must end with a footer, separated from the body by a blank line:
+
+- GitHub (renders HTML):
+  ```markdown
+  ---
+  <sub>🤖 Written by DW's clanker</sub>
+  ```
+- Everywhere else: `_🤖 Written by DW's clanker_`
+
+When editing something that already has the footer, don't add a second one. Commit messages are exempt; they use the `Co-Authored-By` trailer instead.
+
 
 ## Research
 When uncertain about tool behavior, API capabilities, or configuration syntax, consult authoritative documentation or web sources before asking the user. _Always_ cite sources with links when you do.
