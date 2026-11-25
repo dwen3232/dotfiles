@@ -4,6 +4,7 @@ return {
   event = { "BufReadPre *.lean", "BufNewFile *.lean" },
   dependencies = { "nvim-telescope/telescope.nvim" },
   init = function()
-    vim.g.lean_config = { mappings = true }
+    -- Graphics probe leaks the terminal reply into the buffer on Nvim 0.11
+    vim.g.lean_config = { mappings = true, graphics = { enabled = false } }
   end,
 }
