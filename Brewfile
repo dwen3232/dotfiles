@@ -10,6 +10,8 @@ brew "bat"
 brew "coreutils"
 brew "direnv"
 brew "dvc"
+# Not via asdf: Lean 4 tooling (lake, lean.nvim) requires elan to resolve per-project toolchains
+brew "elan-init"
 brew "eza"
 brew "fd"
 brew "ffmpeg"
