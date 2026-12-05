@@ -1,15 +1,21 @@
 return {
-  "catppuccin/nvim",
-  name = "catppuccin",
-  priority = 1000,
-  config = function()
-    vim.cmd([[colorscheme catppuccin]])
-  end,
-  ---@type CatppuccinOptions
-  opts = {
-    integrations = {
-      blink_cmp = true,
+  {
+    "catppuccin/nvim",
+    name = "catppuccin",
+    lazy = true,
+    ---@type CatppuccinOptions
+    opts = {
+      integrations = {
+        blink_cmp = true,
+      },
     },
   },
+  {
+    "folke/tokyonight.nvim",
+    lazy = true,
+  },
+  {
+    "ellisonleao/gruvbox.nvim",
+    lazy = true,
+  },
 }
-

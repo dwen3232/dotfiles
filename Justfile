@@ -211,6 +211,50 @@ stow-configs:
     @stow --restow --dotfiles --target=$HOME .
 
 
+# Lists themes, or switches every themed tool to the named one
+theme name="":
+    #!/usr/bin/env bash
+    set -euo pipefail
+    current=$(cat themes/current)
+    if [ -z "{{name}}" ]; then
+      for f in themes/*.env; do
+        t=$(basename "$f" .env)
+        [ "$t" = "$current" ] && echo "* $t" || echo "  $t"
+      done
+      exit 0
+    fi
+
+    env_file="themes/{{name}}.env"
+    [ -f "$env_file" ] || { echo "Unknown theme: {{name}}" >&2; exit 1; }
+    NVIM= KITTY= BTOP= TUICR= OPENCODE= HERDR=
+    source "$env_file"
+
+    if [ -n "$NVIM" ]; then
+      echo "return \"$NVIM\"" > dot-config/nvim/lua/dwen/theme.lua
+    fi
+    if [ -n "$KITTY" ]; then
+      kitten themes --dump-theme "$KITTY" > dot-config/kitty/current-theme.conf
+      pkill -USR1 -x kitty || true
+    fi
+    if [ -n "$BTOP" ]; then
+      sed -i '' "s/^color_theme = .*/color_theme = \"$BTOP\"/" dot-config/btop/btop.conf
+    fi
+    if [ -n "$TUICR" ]; then
+      sed -i '' "s/^theme = .*/theme = \"$TUICR\"/" dot-config/tuicr/config.toml
+    fi
+    if [ -n "$OPENCODE" ]; then
+      cli_json=dot-config/opencode/cli.json
+      jq --arg t "$OPENCODE" '.theme.name = $t' "$cli_json" > "$cli_json.tmp" && mv "$cli_json.tmp" "$cli_json"
+    fi
+    if [ -n "$HERDR" ]; then
+      sed -i '' "/^\[theme\]/,/^\[/s/^name = .*/name = \"$HERDR\"/" dot-config/herdr/config.toml
+      herdr server reload-config >/dev/null 2>&1 || true
+    fi
+
+    echo "{{name}}" > themes/current
+    echo "Switched to {{name}}. Restart nvim, btop, tuicr, and opencode to pick it up."
+
+
 # Deletes symlinks in ~/.config/
 unstow-configs:
     @stow --delete --dotfiles --target=$HOME .
