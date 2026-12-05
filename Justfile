@@ -243,7 +243,8 @@ theme name="":
       sed -i '' "s/^theme = .*/theme = \"$TUICR\"/" dot-config/tuicr/config.toml
     fi
     if [ -n "$OPENCODE" ]; then
-      sed -i '' "s/^  \"theme\": .*/  \"theme\": \"$OPENCODE\",/" dot-config/opencode/tui.json
+      cli_json=dot-config/opencode/cli.json
+      jq --arg t "$OPENCODE" '.theme.name = $t' "$cli_json" > "$cli_json.tmp" && mv "$cli_json.tmp" "$cli_json"
     fi
     if [ -n "$HERDR" ]; then
       sed -i '' "/^\[theme\]/,/^\[/s/^name = .*/name = \"$HERDR\"/" dot-config/herdr/config.toml

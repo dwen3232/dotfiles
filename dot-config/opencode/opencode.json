@@ -1,120 +1,355 @@
 {
   "$schema": "https://opencode.ai/config.json",
-  "plugin": ["opencode-claude-auth"],
-  "instructions": ["CLAUDE.local.md"],
-  "mcp": {
-    "linear": {
-      "type": "remote",
-      "url": "https://mcp.linear.app/mcp",
-      "enabled": true
-    }
-  },
-  "tools": {
-    "linear_*": false
-  },
-  "permission": {
-    "bash": {
-      "*": "ask",
-      "tree *": "allow",
-      "ls *": "allow",
-      "sed *": "allow",
-      "tail *": "allow",
-      "grep *": "allow",
-      "wc *": "allow",
-      "rg *": "allow",
-      "find *": "allow",
-      "touch *": "allow",
-      "cat *": "allow",
-      "xargs *": "allow",
-      "base64 *": "allow",
-      "head *": "allow",
-      "npx tsc *": "allow",
-      "echo *": "allow",
-      "mkdir *": "allow",
-      "mv *": "allow",
-      "rm *": "allow",
-      "jq *": "allow",
-      "which *": "allow",
-      "dirname *": "allow",
-      "rsync *": "allow",
-      "true *": "allow",
-      "cp *": "allow",
-      "sort *": "allow",
-      "nl *": "allow",
-      "git": "allow",
-      "git *": "allow",
-      "git reset": "ask",
-      "git reset *": "ask",
-      "git clean": "ask",
-      "git clean *": "ask",
-      "git checkout --": "ask",
-      "git checkout -- *": "ask",
-      "git restore": "ask",
-      "git restore *": "ask",
-      "git branch -D": "ask",
-      "git branch -D *": "ask",
-      "git branch -M": "ask",
-      "git branch -M *": "ask",
-      "git tag -d": "ask",
-      "git tag -d *": "ask",
-      "git stash drop": "ask",
-      "git stash drop *": "ask",
-      "git stash clear": "ask",
-      "git stash clear *": "ask",
-      "git push --force": "ask",
-      "git push --force *": "ask",
-      "git push --force-with-lease": "ask",
-      "git push --force-with-lease *": "ask",
-      "git push * --force": "ask",
-      "git push * --force-with-lease": "ask",
-      "git rebase": "ask",
-      "git rebase *": "ask",
-      "git update-ref": "ask",
-      "git update-ref *": "ask",
-      "pnpm *": "allow",
-      "pnpm publish": "deny",
-      "pnpm publish *": "deny",
-      "uv *": "allow",
-      "uv publish": "deny",
-      "uv publish *": "deny",
-      "poetry *": "allow",
-      "poetry publish": "deny",
-      "poetry publish *": "deny",
-      "docker ps *": "allow",
-      "docker images *": "allow",
-      "docker logs *": "allow",
-      "docker inspect *": "allow",
-      "docker compose ps *": "allow",
-      "docker compose logs *": "allow",
-      "gcloud * list": "allow",
-      "gcloud * list *": "allow",
-      "gcloud * describe *": "allow",
-      "terraform show *": "allow",
-      "terraform output *": "allow",
-      "gh *": "allow",
-      "gh *": "allow",
-      "~/.config/opencode/skills/pr-comments/scripts/pr-comments.sh": "allow",
-      "~/.config/opencode/skills/pr-comments/scripts/pr-comments.sh *": "allow",
-      "~/.config/opencode/skills/pr-review/scripts/pr-review.sh": "allow",
-      "~/.config/opencode/skills/pr-review/scripts/pr-review.sh *": "allow",
-      "~/.config/opencode/skills/pr-upsert/scripts/pr-upsert.sh": "allow",
-      "~/.config/opencode/skills/pr-upsert/scripts/pr-upsert.sh *": "allow",
-      "op *": "allow"
+  "permissions": [
+    {
+      "action": "shell",
+      "resource": "*",
+      "effect": "ask"
     },
-    "task": {
-      "*": "allow"
+    {
+      "action": "shell",
+      "resource": "tree *",
+      "effect": "allow"
     },
-    "webfetch": "allow",
-    "websearch": "allow",
-    "external_directory": {
-      "~/Repositories/lahzo-monorepo*/**": "allow",
-      "~/Repositories/agent-core/**": "allow",
-      "~/Repositories/lahzo-integrations/**": "allow",
-      "~/Repositories/dotfiles/**": "allow",
-      "~/Repositories/ui-core/**": "allow",
-      "~/Repositories/infra/**": "allow",
-      "~/Repositories/multiverse/**": "allow",
-      "~/Repositories/lahzo-opencode-context/**": "allow"
+    {
+      "action": "shell",
+      "resource": "ls *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "sed *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "tail *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "grep *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "wc *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "rg *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "find *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "touch *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "cat *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "xargs *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "base64 *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "head *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "npx tsc *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "echo *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "mkdir *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "mv *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "rm *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "jq *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "which *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "dirname *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "rsync *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "true *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "cp *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "sort *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "nl *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "git *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "pnpm *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "uv *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "poetry *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "docker ps *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "docker images *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "docker logs *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "docker inspect *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "docker compose ps *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "docker compose logs *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "gcloud * list *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "gcloud * describe *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "terraform show *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "terraform output *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "gh *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "op *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "git reset *",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "git clean *",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "git checkout -- *",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "git restore *",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "git branch -D *",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "git branch -M *",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "git tag -d *",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "git stash drop *",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "git stash clear *",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "git push --force *",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "git push --force-with-lease *",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "git push * --force *",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "git push * --force-with-lease *",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "git rebase *",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "git update-ref *",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "pnpm publish *",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "uv publish *",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "poetry publish *",
+      "effect": "deny"
+    },
+    {
+      "action": "external_directory",
+      "resource": "*",
+      "effect": "ask"
+    },
+    {
+      "action": "external_directory",
+      "resource": "~/Repositories/lahzo-monorepo*/**",
+      "effect": "allow"
+    },
+    {
+      "action": "external_directory",
+      "resource": "~/Repositories/agent-core/**",
+      "effect": "allow"
+    },
+    {
+      "action": "external_directory",
+      "resource": "~/Repositories/lahzo-integrations/**",
+      "effect": "allow"
+    },
+    {
+      "action": "external_directory",
+      "resource": "~/Repositories/dotfiles/**",
+      "effect": "allow"
+    },
+    {
+      "action": "external_directory",
+      "resource": "~/Repositories/ui-core/**",
+      "effect": "allow"
+    },
+    {
+      "action": "external_directory",
+      "resource": "~/Repositories/infra/**",
+      "effect": "allow"
+    },
+    {
+      "action": "external_directory",
+      "resource": "~/Repositories/multiverse/**",
+      "effect": "allow"
+    },
+    {
+      "action": "external_directory",
+      "resource": "~/Repositories/lahzo-opencode-context/**",
+      "effect": "allow"
     }
-  }
+  ]
 }
