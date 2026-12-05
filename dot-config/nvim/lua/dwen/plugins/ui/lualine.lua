@@ -7,7 +7,7 @@ return {
 
     lualine.setup({
       options = {
-        theme = "nightfly",
+        theme = "auto",
       },
       sections = {
         -- TODO: customize this more, there's a lot that can be done!
