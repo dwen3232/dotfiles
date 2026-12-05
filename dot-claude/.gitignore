@@ -1,0 +1,14 @@
+**
+!.gitignore
+!plugins
+!settings.json
+!skills
+!skills/**
+skills/synced/
+skills/.trash/
+!hooks
+!hooks/**
+!commands
+!commands/**
+!agents
+!agents/**

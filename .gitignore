@@ -3,5 +3,3 @@
 .zshrc.*
 __pycache__/
 *.pyc
-dot-claude/skills/synced/
-dot-claude/skills/.trash/
